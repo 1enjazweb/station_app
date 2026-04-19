@@ -1,0 +1,116 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    display: flex;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ff7f00;
+    padding: 10px 20px;
+    z-index: 1000;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* تثبيت النافبار */
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 70px;
+}
+
+.main-layout {
+    margin-top: 70px; /* لتجنب اختفاء المحتوى خلف النافبار */
+    display: flex;
+}
+
+/* الكروت التفاعلية */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    height: 100%;
+}
+
+/* تأثير عند تمرير الماوس (Hover) */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    border-color: var(--secondary-color);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.2);
+}
+
+/* ضمان الثبات عند التصغير (Responsiveness) */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none; /* إخفاء السايدبار في الموبايل أو تحويلها لقائمة سفلية */
+    }
+    .btn-text {
+        display: none; /* إخفاء نص الزر ليبقى الأيقونة فقط في الشاشات الصغيرة */
+    }
+    .cards-grid {
+        grid-template-columns: 1fr 1fr; /* كرتين في الصف بدلاً من 4 */
+    }
+}
+
+/* أنيميشن بسيط لزر البيع */
+.pulse {
+    animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+    0% { box-shadow: 0 0 0 0px rgba(255, 111, 0, 0.4); }
+    100% { box-shadow: 0 0 0 15px rgba(255, 111, 0, 0); }
+}
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #eee;
+    color: #555;
+}
